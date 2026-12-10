@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+*.egg-info/
+data/*.csv
+data/*.db
+!outputs/verified_metrics_summary.json
