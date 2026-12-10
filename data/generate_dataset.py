@@ -35,8 +35,8 @@ PACK_SIZES = ["200g", "500g", "1kg", "250ml", "500ml", "1L", "2L", "Pack of 4"]
 def generate_sku_master(rng: np.random.Generator) -> pd.DataFrame:
     """Generate 500 SKU master records with realistic INR economics and supplier params."""
     rows = []
-    # Pareto-like scale factor so top ~20% SKUs contribute ~80% revenue
-    raw_weights = rng.pareto(a=1.18, size=NUM_SKUS) + 0.15
+    # Pareto-like scale factor (bounded) so top ~20% SKUs contribute ~80% revenue without extreme outliers
+    raw_weights = np.clip(rng.pareto(a=1.35, size=NUM_SKUS) + 0.25, 0.25, 18.0)
     # Shuffle weights across categories
     rng.shuffle(raw_weights)
 
