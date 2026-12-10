@@ -1,0 +1,146 @@
+{
+  "dataset": {
+    "num_skus": 500,
+    "num_categories": 5,
+    "total_weeks": 104,
+    "train_weeks": 88,
+    "holdout_weeks": 16,
+    "simulation_days": 112
+  },
+  "forecasting": {
+    "selected_model_by_xyz": {
+      "X": "gbdt",
+      "Y": "gbdt",
+      "Z": "gbdt"
+    },
+    "model_comparison": {
+      "seasonal_naive": {
+        "wape": 0.823329,
+        "revenue_wape": 0.73383,
+        "rmse": 2077.4966,
+        "bias": 0.006164
+      },
+      "holt_winters": {
+        "wape": 0.636423,
+        "revenue_wape": 0.59203,
+        "rmse": 1523.2466,
+        "bias": -0.087797
+      },
+      "croston_sba": {
+        "wape": 0.638565,
+        "revenue_wape": 0.592309,
+        "rmse": 1478.861,
+        "bias": -0.112198
+      },
+      "gbdt": {
+        "wape": 0.625072,
+        "revenue_wape": 0.572584,
+        "rmse": 1453.1187,
+        "bias": 0.00153
+      },
+      "selected_ensemble": {
+        "wape": 0.625072,
+        "revenue_wape": 0.572584,
+        "rmse": 1453.1187,
+        "bias": 0.00153
+      }
+    }
+  },
+  "simulation": {
+    "policy_a_static": {
+      "fill_rate_pct": 91.08,
+      "stockout_incidents": 265,
+      "stockout_sku_days": 1219,
+      "lost_sales_inr": 192987132.86,
+      "avg_inventory_capital_inr": 347838259.07,
+      "holding_cost_inr": 23690214.86,
+      "ordering_cost_inr": 2349087.08,
+      "total_inventory_cost_inr": 26039301.94,
+      "total_orders_placed": 2233
+    },
+    "policy_b_dynamic": {
+      "fill_rate_pct": 93.91,
+      "stockout_incidents": 292,
+      "stockout_sku_days": 978,
+      "lost_sales_inr": 120838860.19,
+      "avg_inventory_capital_inr": 314305480.65,
+      "holding_cost_inr": 21500284.44,
+      "ordering_cost_inr": 4452824.09,
+      "total_inventory_cost_inr": 25953108.53,
+      "total_orders_placed": 4570
+    },
+    "improvements": {
+      "fill_rate_gain_pp": 2.83,
+      "stockout_reduction_pct": -10.19,
+      "lost_sales_reduction_inr": 72148272.67,
+      "working_capital_saved_inr": 33532778.42,
+      "working_capital_saved_lakhs": 335.33,
+      "total_cost_savings_inr": 86193.41
+    }
+  },
+  "abc_xyz_summary": [
+    {
+      "abc_xyz_segment": "AX",
+      "sku_count": 68,
+      "revenue_share_pct": 28.41,
+      "capital_locked_inr": 49040380.96,
+      "avg_fill_rate_pct": 99.54
+    },
+    {
+      "abc_xyz_segment": "AY",
+      "sku_count": 51,
+      "revenue_share_pct": 29.12,
+      "capital_locked_inr": 90746058.23,
+      "avg_fill_rate_pct": 97.5
+    },
+    {
+      "abc_xyz_segment": "AZ",
+      "sku_count": 37,
+      "revenue_share_pct": 22.35,
+      "capital_locked_inr": 105690653.85,
+      "avg_fill_rate_pct": 91.5
+    },
+    {
+      "abc_xyz_segment": "BX",
+      "sku_count": 65,
+      "revenue_share_pct": 5.76,
+      "capital_locked_inr": 12780878.4,
+      "avg_fill_rate_pct": 99.24
+    },
+    {
+      "abc_xyz_segment": "BY",
+      "sku_count": 60,
+      "revenue_share_pct": 5.35,
+      "capital_locked_inr": 16172459.97,
+      "avg_fill_rate_pct": 96.91
+    },
+    {
+      "abc_xyz_segment": "BZ",
+      "sku_count": 39,
+      "revenue_share_pct": 3.97,
+      "capital_locked_inr": 21193718.07,
+      "avg_fill_rate_pct": 88.32
+    },
+    {
+      "abc_xyz_segment": "CX",
+      "sku_count": 90,
+      "revenue_share_pct": 2.37,
+      "capital_locked_inr": 7090320.52,
+      "avg_fill_rate_pct": 99.12
+    },
+    {
+      "abc_xyz_segment": "CY",
+      "sku_count": 57,
+      "revenue_share_pct": 1.74,
+      "capital_locked_inr": 6126165.92,
+      "avg_fill_rate_pct": 97.21
+    },
+    {
+      "abc_xyz_segment": "CZ",
+      "sku_count": 33,
+      "revenue_share_pct": 0.91,
+      "capital_locked_inr": 5464844.78,
+      "avg_fill_rate_pct": 89.82
+    }
+  ]
+}

@@ -8,4 +8,5 @@ venv/
 *.egg-info/
 data/*.csv
 data/*.db
+outputs/*.csv
 !outputs/verified_metrics_summary.json

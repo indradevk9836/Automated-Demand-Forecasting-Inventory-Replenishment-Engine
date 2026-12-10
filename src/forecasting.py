@@ -337,6 +337,17 @@ def run_walk_forward_backtest(
         selected_model_by_xyz[xyz_cls] = best_model
         val_summary[xyz_cls] = scores
 
+    # Per-SKU pre-holdout validation residual std (strictly < TRAIN_WEEKS, zero holdout leakage)
+    val_preds["selected_model_pre"] = val_preds["xyz_class"].map(selected_model_by_xyz)
+    val_preds["val_err"] = [
+        float(row[row["selected_model_pre"]]) - float(row["actual_qty"])
+        for _, row in val_preds.iterrows()
+    ]
+    val_sku_stats = (
+        val_preds.groupby("sku_id", as_index=False)["val_err"]
+        .agg(val_residual_std=lambda e: float(np.std(e, ddof=1)))
+    )
+
     # Step 2: Walk-forward evaluation on final 16-week holdout [88..103]
     holdout_weeks = list(range(TRAIN_WEEKS, TOTAL_WEEKS))
     holdout_df = _generate_candidate_forecasts(feat_df, demand_matrix, holdout_weeks, retrain_step=4)
@@ -373,6 +384,7 @@ def run_walk_forward_backtest(
             mean_forecast_weekly=("forecast_qty", "mean"),
         )
     )
+    sku_metrics = sku_metrics.merge(val_sku_stats, on="sku_id", how="left")
     sku_metrics["wape"] = np.where(
         sku_metrics["holdout_actual_qty"] > 0,
         sku_metrics["sum_abs_err"] / sku_metrics["holdout_actual_qty"],
