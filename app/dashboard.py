@@ -95,7 +95,7 @@ def build_abc_xyz_heatmap(sku_plan: pd.DataFrame) -> go.Figure:
                 f"<b>{a}{x}</b><br>"
                 f"{cnt} SKUs<br>"
                 f"Rev: {rev_pct:.1f}%<br>"
-                f"Cap: ₹{cap_l:.1f}L"
+                f"₹{cap_l:.0f}L"
             )
 
     fig = go.Figure(
@@ -105,7 +105,7 @@ def build_abc_xyz_heatmap(sku_plan: pd.DataFrame) -> go.Figure:
             y=[f"Class {a}" for a in abc_order],
             text=text_vals,
             texttemplate="%{text}",
-            textfont={"size": 12},
+            textfont={"size": 11},
             colorscale="Blues",
             colorbar={"title": "Rev Share (%)"},
             hoverinfo="skip",
@@ -126,16 +126,16 @@ def build_policy_comparison_chart(summary: dict[str, object]) -> go.Figure:
     pa = sim["policy_a_static"]
     pb = sim["policy_b_dynamic"]
 
-    metrics = ["Avg Capital (₹ Cr)", "Lost Sales (₹ Cr)", "Total Inv Cost (₹ Lakhs)"]
+    metrics = ["Avg Capital (₹ Cr)", "Lost Sales (₹ Cr)", "Total Inv Cost (₹ Cr)"]
     vals_a = [
         pa["avg_inventory_capital_inr"] / 1e7,
         pa["lost_sales_inr"] / 1e7,
-        pa["total_inventory_cost_inr"] / 1e5,
+        pa["total_inventory_cost_inr"] / 1e7,
     ]
     vals_b = [
         pb["avg_inventory_capital_inr"] / 1e7,
         pb["lost_sales_inr"] / 1e7,
-        pb["total_inventory_cost_inr"] / 1e5,
+        pb["total_inventory_cost_inr"] / 1e7,
     ]
 
     fig = go.Figure()

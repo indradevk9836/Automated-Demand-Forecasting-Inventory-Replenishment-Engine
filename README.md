@@ -2,6 +2,8 @@
 
 An end-to-end supply chain decision system covering SQL-based ABC-XYZ portfolio segmentation, leak-free walk-forward demand forecasting, stochastic safety stock & EOQ optimization, daily inventory simulation, and an interactive planner dashboard.
 
+**Live Dashboard:** https://supply-chain-replenishment-engine-2jgtgvpldhvetghajpbfwx.streamlit.app/
+
 ## Problem Statement
 
 Traditional FMCG and retail replenishment rules rely on static days-of-supply buffers and fixed monthly order cycles. This creates a structural capital mismatch: predictable, low-margin SKUs lock excess working capital, while volatile or long-lead-time SKUs stock out during promotional and seasonal peaks. This engine replaces static heuristics with segment-differentiated ML forecasts, stochastic safety stock sizing, and EOQ batching.
